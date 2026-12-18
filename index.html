@@ -472,7 +472,7 @@ footer{background:var(--accent-black);color:#888;padding:15px 20px 25px;font-siz
         <div class="form-group"><label>會員資訊 (自動記錄) *</label><input type="text" class="form-input" id="buyer-line" required readonly style="background:#f8fafc; color:#555;"></div>
         <div class="form-group"><label>手機號碼 *</label><input type="tel" class="form-input" id="buyer-phone" required placeholder="0912-345-678"></div>
         <div class="form-group"><label>配送方式 *</label><select class="form-select" id="buyer-ship-method" onchange="updateShipInputUI()"><option value="711">7-11 賣貨便（超商取貨）</option><option value="home">宅配到府（郵寄 / 黑貓）</option></select></div>
-        <div class="form-group"><label id="buyer-address-label">社群聯絡方式(Threads/IG/FB/LINE ID) *</label><input type="text" class="form-input" id="buyer-store" required placeholder="例如：dottodot (LINE ID)"></div>
+        <div class="form-group"><label id="buyer-address-label">社群聯絡方式(Threads/IG/LINE社群名稱) *</label><input type="text" class="form-input" id="buyer-store" required placeholder="例如：dottodot (LINE ID)"></div>
         <div class="form-group"><label>訂單備註</label><input type="text" class="form-input" id="buyer-note" placeholder="例如：外套提早到請直接寄出"></div>
         <div class="form-group" style="margin-top: 16px; margin-bottom: 4px; padding: 10px; background: #eff6ff; border-radius: 8px;">
           <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:0; font-size:12.5px;"><input type="checkbox" id="agree-tos" required style="width:18px; height:18px; cursor:pointer;"> <span>已詳細閱讀並同意 <a href="javascript:void(0)" onclick="closeCheckoutModal1(); switchPage('notice');" style="color:var(--primary-blue); text-decoration:underline;">訂購須知</a></span></label>
@@ -490,7 +490,7 @@ footer{background:var(--accent-black);color:#888;padding:15px 20px 25px;font-siz
         <div style="font-weight:900; margin-bottom:4px; display:flex; align-items:center; gap:4px;">⚠️ 注意</div>
         <div style="line-height:1.6;">無卡匯款/貨到付款者請先洽詢官方客服後再下訂單與履行付款，謝謝！</div>
       </div>
-      <div class="bank-info-box">🏦 <b>匯款帳號資訊</b><br>銀行：兆豐銀行（017）<br>帳號：<b>07764002939</b><br>戶名：DOT to DOT 專門店</div>
+      <div class="bank-info-box">🏦 <b>匯款帳號資訊</b><br>銀行：兆豐銀行（017）<br>帳號：<b>07764002939</b><br>戶名：王O郁</div>
       <form id="order-form-2" onsubmit="handleFinalOrderSubmit(event)">
         <div style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid var(--border-color); margin-bottom:14px;">
           <div style="font-weight:800; font-size:13px; margin-bottom:8px; color:var(--primary-blue);">💳 請填寫您的匯款回報資訊：</div>
@@ -512,8 +512,7 @@ footer{background:var(--accent-black);color:#888;padding:15px 20px 25px;font-siz
       <h3 style="font-size: 19px; font-weight: 900; margin-bottom: 4px;">訂單已瞬間成立！</h3>
       <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">訂單編號：<b id="success-order-id" style="color: var(--primary-blue);">ORD-XXXX</b> ｜ 總金額：<b id="success-order-total" style="color: var(--primary-blue);">NT$ 0</b></p>
       <textarea id="order-text-content" class="order-textarea" readonly></textarea>
-      <a id="line-direct-link" href="#" target="_blank" class="line-direct-btn">直接傳送至官方 LINE 聊天室進行對帳 ➔</a>
-      <button class="threads-direct-btn" onclick="copyAndOpenCommunity()">複製文字至其他官方社群進行對帳 ➔</button>
+      <a id="line-direct-link" href="#" target="_blank" class="line-direct-btn">傳送至官方 LINE 進行對帳 ➔</a>
       <div class="warning-box">
         <div style="font-weight:900; margin-bottom:4px; display:flex; align-items:center; gap:4px;">⚠️ 務必回傳對帳</div>
         <div style="line-height:1.6;">若未回傳進行確認對帳，將視同未下單成功！</div>
