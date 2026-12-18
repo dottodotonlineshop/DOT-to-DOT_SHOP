@@ -506,7 +506,7 @@ footer{background:var(--accent-black);color:#888;padding:15px 20px 25px;font-siz
     </div>
   </div>
 
-  <div class="modal-overlay" id="order-success-modal">
+ <div class="modal-overlay" id="order-success-modal">
     <div class="modal-box" style="text-align: center;">
       <div style="font-size: 42px; margin-bottom: 8px;">🎉</div>
       <h3 style="font-size: 19px; font-weight: 900; margin-bottom: 4px;">訂單已瞬間成立！</h3>
@@ -517,7 +517,22 @@ footer{background:var(--accent-black);color:#888;padding:15px 20px 25px;font-siz
         <div style="font-weight:900; margin-bottom:4px; display:flex; align-items:center; gap:4px;">⚠️ 務必回傳對帳</div>
         <div style="line-height:1.6;">若未回傳進行確認對帳，將視同未下單成功！</div>
       </div>
-      <button class="checkout-btn" style="background:#64748b; margin-top: 4px;" onclick="closeSuccessModal()">確定已送出對帳資訊</button>
+      <!-- ⬇️ 這裡的 onclick 已改為 openConfirmCloseModal() -->
+      <button class="checkout-btn" style="background:#64748b; margin-top: 4px;" onclick="openConfirmCloseModal()">確定已送出對帳資訊</button>
+    </div>
+  </div>
+
+  <!-- ⬇️ 新增：二次確認彈出視窗（z-index 設 3100 確保蓋在原本 3000 的視窗上面） -->
+  <div class="modal-overlay" id="confirm-close-modal" style="z-index: 3100;">
+    <div class="modal-box" style="text-align: center; max-width: 340px;">
+      <h3 style="font-size: 18px; font-weight: 900; margin-bottom: 12px;">最後確認</h3>
+      <p style="font-size: 14px; color: var(--text-main); margin-bottom: 20px; line-height: 1.5;">
+        請確認是否已經傳送對帳資訊至官方？
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button class="checkout-btn" style="margin-top: 0;" onclick="confirmAndCloseAll()">是，確認關閉</button>
+        <button class="checkout-btn" style="background: #64748b; margin-top: 0;" onclick="cancelConfirmClose()">否，返回對帳資訊</button>
+      </div>
     </div>
   </div>
 
@@ -1194,6 +1209,19 @@ window.openCheckoutModal = function() {
 window.closeCheckoutModal1 = function() { document.getElementById('checkout-modal-1').classList.remove('active'); window.isCheckoutModalOpen=false; };
 window.closeCheckoutModal2 = function() { document.getElementById('checkout-modal-2').classList.remove('active'); };
 window.closeSuccessModal = function() { document.getElementById('order-success-modal').classList.remove('active'); };
+
+window.openConfirmCloseModal = function() {
+  document.getElementById('confirm-close-modal').classList.add('active');
+};
+
+window.cancelConfirmClose = function() {
+  document.getElementById('confirm-close-modal').classList.remove('active');
+};
+
+window.confirmAndCloseAll = function() {
+  document.getElementById('confirm-close-modal').classList.remove('active');
+  window.closeSuccessModal();
+};
 window.updateShipInputUI = function() {
   var method = document.getElementById('buyer-ship-method').value; var labelEl = document.getElementById('buyer-address-label'); var inputEl = document.getElementById('buyer-store');
   if (method === 'home') { if (labelEl) labelEl.textContent = '收件地址 (宅配) *'; if (inputEl) inputEl.placeholder = '台北市信義區...'; } else { if (labelEl) labelEl.textContent = '收件門市 (賣貨便) *'; if (inputEl) inputEl.placeholder = '7-11 鑫東門市...'; }
